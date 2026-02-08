@@ -92,7 +92,7 @@ function isActive(href: string) {
               </div>
             </button>
 
-            <ul class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-56">
+            <ul class="menu menu-sm dropdown-content mt-3 z-1 p-2 shadow bg-base-100 rounded-box w-56">
               <li class="menu-title">
                 <span class="flex items-center justify-between">
                   <span>{user.name}</span>
@@ -129,7 +129,7 @@ function isActive(href: string) {
 
     <!-- SIDEBAR -->
     <div class="drawer-side z-50">
-      <label for="app-drawer" class="drawer-overlay" on:click={closeMobile} aria-label="Close sidebar"></label>
+      <button class="drawer-overlay" onclick={closeMobile} aria-label="Close sidebar"></button>
 
       <aside class="w-72 min-h-full bg-base-100 border-r border-base-300 flex flex-col">
         <div class="p-4">
@@ -150,7 +150,7 @@ function isActive(href: string) {
               </a>
             </li>
             <li>
-              <a href="/recipes" class={isActive('/recipes') && !mineFilterActive ? 'active' : ''} on:click={closeMobile}>
+              <a href="/recipes" class={isActive('/recipes') && !mineFilterActive ? 'active' : ''} onclick={closeMobile}>
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 opacity-80" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M7 4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7.414a1 1 0 0 0-.293-.707l-2.414-2.414A1 1 0 0 0 14.586 4H7Zm8 1.414L17.586 8H15V5.414Z" />
                 </svg>
@@ -159,7 +159,7 @@ function isActive(href: string) {
             </li>
 
             <li>
-              <a href="/recipes?mine=1" class={mineFilterActive() ? 'active' : ''} on:click={closeMobile}>
+              <a href="/recipes?mine=1" class={mineFilterActive() ? 'active' : ''} onclick={closeMobile}>
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 opacity-80" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm-7 9a7 7 0 0 1 14 0H5Z" />
                 </svg>
@@ -168,7 +168,7 @@ function isActive(href: string) {
             </li>
 
             <li>
-              <a href="/tags" class={isActive('/tags') ? 'active' : ''} on:click={closeMobile}>
+              <a href="/tags" class={isActive('/tags') ? 'active' : ''} onclick={closeMobile}>
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 opacity-80" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M10.59 13.41a1.996 1.996 0 0 0 2.82 0l7.18-7.18a2 2 0 0 0 .59-1.41V4a2 2 0 0 0-2-2h-1.82a2 2 0 0 0-1.41.59L8.77 9.77a2 2 0 0 0 0 2.82l1.82 1.82ZM7 21a2 2 0 0 1-1.41-.59l-3-3a2 2 0 0 1 0-2.82l6.29-6.29 4.41 4.41L7 21Z" />
                 </svg>
@@ -207,7 +207,7 @@ function isActive(href: string) {
         <div class="mt-auto border-t border-base-300 p-4">
           <ul class="menu p-0 gap-1">
             <li>
-              <a href="/settings" class={isActive('/settings') ? 'active' : ''} on:click={closeMobile}>
+              <a href="/settings" class={isActive('/settings') ? 'active' : ''} onclick={closeMobile}>
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 opacity-80" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M19.14 12.94a7.43 7.43 0 0 0 .05-.94 7.43 7.43 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.28 7.28 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.9 1h-3.8a.5.5 0 0 0-.49.42l-.36 2.54a7.28 7.28 0 0 0-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 7.78a.5.5 0 0 0 .12.64l2.03 1.58a7.43 7.43 0 0 0-.05.94c0 .32.02.63.05.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.38 1.05.7 1.63.94l.36 2.54a.5.5 0 0 0 .49.42h3.8a.5.5 0 0 0 .49-.42l.36-2.54c.58-.24 1.13-.56 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5Z" />
                 </svg>
@@ -225,8 +225,8 @@ function isActive(href: string) {
                     Beheer
                   </summary>
                   <ul>
-                    <li><a href="/admin/users" on:click={closeMobile}>Users</a></li>
-                    <li><a href="/admin/invites" on:click={closeMobile}>Invite codes</a></li>
+                    <li><a href="/admin/users" onclick={closeMobile}>Users</a></li>
+                    <li><a href="/admin/invites" onclick={closeMobile}>Invite codes</a></li>
                   </ul>
                 </details>
               </li>
